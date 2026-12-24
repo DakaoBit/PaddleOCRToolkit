@@ -3,6 +3,7 @@ PaddleOCR Toolkit
 
 This Toolkit provides a command-line interface for running different OCR modes
 using PaddleOCR, including PP-OCRv6, PP-StructureV3, and PaddleOCR-VL-1.6.
+PaddleOCR selects the inference device automatically.
 
 Mode 1: PP-OCRv6, formats = img, json
 Mode 2: PP-StructureV3, formats = img, json, html, xlsx, md
@@ -96,7 +97,6 @@ def _create_engine(mode: int) -> Any:
 
         return PaddleOCR(
             ocr_version="PP-OCRv6", # 使用 PP-OCRv6 模型
-            device="cpu",
             enable_mkldnn=False,  # 不使用 MKL-DNN 進行 CPU 推理
             use_doc_orientation_classify=False, # 不做整頁方向分類
             use_doc_unwarping=False, # 不做文件校正
@@ -107,7 +107,6 @@ def _create_engine(mode: int) -> Any:
 
         return PPStructureV3(
             lang="chinese_cht", # 使用繁體中文模型
-            device="cpu",
             enable_mkldnn=False,  # 不使用 MKL-DNN 進行 CPU 推理
             use_doc_orientation_classify=False, # 不做整頁方向分類
             use_doc_unwarping=False, # 不做文件校正
@@ -118,7 +117,6 @@ def _create_engine(mode: int) -> Any:
 
         return PaddleOCRVL(
             pipeline_version="v1.6", # 使用 PaddleOCR-VL 1.6 版本
-            device="cpu",
             enable_mkldnn=False,  # 不使用 MKL-DNN 進行 CPU 推理
             use_doc_orientation_classify=False, # 不做整頁方向分類
             use_doc_unwarping=False # 不做文件校正
